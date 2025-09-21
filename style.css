@@ -1,0 +1,199 @@
+/* Fondo general */
+body {
+  margin: 0;
+  font-family: 'Arial', sans-serif;
+  background: linear-gradient(to bottom, #ffdde1, #ee9ca7);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Carta sellada */
+.carta-sellada {
+  background: linear-gradient(145deg, #fff5f7, #ffd7e0);
+  border-radius: 12px;
+  width: 220px;
+  height: 140px;
+  position: relative;
+  cursor: pointer;
+  box-shadow:
+    inset 0 3px 5px rgba(255, 255, 255, 0.8),  /* luz interna */
+    0 8px 12px rgba(0, 0, 0, 0.15);            /* sombra externa */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  font-size: 48px;
+  user-select: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+}
+
+/* Sello rojo (círculo) con corazón dentro */
+.carta-sellada::before {
+  content: "❤️";
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 48px;
+  height: 48px;
+  background: radial-gradient(circle at center, #e91e63, #a31545);
+  border-radius: 50%;
+  box-shadow:
+    0 0 10px #e91e63aa,
+    inset 0 2px 4px #ff4d8f;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 28px;
+  color: #fff;
+  filter: drop-shadow(0 1px 0 #a31545);
+  user-select: none;
+}
+
+/* Texto debajo del sobre */
+.carta-sellada p {
+  margin: 8px 0 0 0;
+  font-size: 14px;
+  color: #a31545;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+/* Hover: pequeño rebote y brillo */
+.carta-sellada:hover {
+  transform: translateY(-6px) scale(1.05);
+  box-shadow:
+    inset 0 3px 5px rgba(255, 255, 255, 0.9),
+    0 14px 20px rgba(233, 30, 99, 0.5);
+}
+
+.carta-sellada:hover::before {
+  filter: drop-shadow(0 0 8px #ff6699);
+  animation: selloBrillo 1.2s infinite alternate ease-in-out;
+}
+
+/* Animación brillo del sello */
+@keyframes selloBrillo {
+  from {
+    filter: drop-shadow(0 0 4px #ff4d8f);
+  }
+  to {
+    filter: drop-shadow(0 0 12px #ff6699);
+  }
+}
+
+
+/* Carta abierta */
+.carta-abierta {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: rgba(255,255,255,0.95);
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  animation: fadeIn 1s ease;
+  z-index: 20;
+}
+
+.contenido-carta {
+  max-width: 600px;
+  margin: 60px auto 20px auto;
+  background: url('https://www.transparenttextures.com/patterns/pw-pattern.png') repeat;
+  background-color: #fff0f5;
+  padding: 30px 25px;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  color: #5a0029;
+  font-family: 'Georgia', serif;
+  overflow-y: auto;
+  max-height: 80vh;
+}
+
+.contenido-carta h1 {
+  color: #e91e63;
+  text-align: center;
+}
+
+/* Corazones animados */
+.flores-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999; /* ⬅️ Muy por encima de todo */
+}
+
+.flor {
+  position: absolute;
+  top: -50px;
+  font-size: 32px; /* ⬅️ Más grandes */
+  animation: caer 7s linear infinite;
+  opacity: 1;
+  filter: drop-shadow(0 0 5px rgba(255, 0, 0, 0.5));
+  transition: transform 0.3s ease;
+}
+
+
+@keyframes caer {
+  0% {
+    transform: translateY(-50px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+
+
+
+
+
+.galeria-fotos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.galeria-fotos img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.galeria-fotos img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+body {
+  margin: 0;
+  font-family: 'Dancing Script', cursive;
+  /* ...otros estilos */
+}
+
+.texto-carta, .contenido-carta, .galeria-fotos {
+  font-family: 'Dancing Script', cursive;
+}
+
